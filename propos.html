@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À Propos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #5e17eb;
+            --text-black: #000000;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh; 
+            background-image: url('Kp.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: 'Hanken Grotesk', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- NOUVEAU : DESIGN POUR L'ANIMATION D'OUVERTURE --- */
+        
+        /* 1. Définition de l'animation */
+        @keyframes pageLoadSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px); /* Démarre plus bas */
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0); /* Finit à sa position normale */
+            }
+        }
+
+        /* 2. Application de l'animation sur le conteneur principal */
+        .main-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0; /* Caché au départ */
+            /* 1.2s de durée, ease-out pour un ralentissement doux à la fin */
+            animation: pageLoadSlideUp 1.2s ease-out forwards;
+            animation-delay: 0.1s; /* Petit délai avant le démarrage */
+        }
+
+        /* --- SECTIONS DE CONTENU (INCHANGÉES) --- */
+        .page-section {
+            width: 100%;
+            max-width: 1100px;
+            padding: 60px 6% 20px 6%; 
+            position: relative;
+        }
+
+        .titre-propos {
+            font-size: 54px;
+            font-weight: 800;
+            color: var(--text-black);
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+        }
+
+        .titre-propos span { color: var(--primary-purple); }
+
+        .texte-description {
+            font-size: 21px;
+            font-weight: 600;
+            line-height: 1.6;
+            color: var(--text-black);
+        }
+
+        .texte-description p { margin-bottom: 15px; }
+
+        .separator {
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-purple), transparent);
+            border-radius: 2px;
+            opacity: 0.5;
+            margin: 10px 0;
+            align-self: flex-start;
+            margin-left: 5%;
+        }
+
+        /* --- DESIGN MOBILE (INCHANGÉ) --- */
+        @media (max-width: 768px) {
+            .page-section {
+                padding: 40px 25px 10px 25px;
+                text-align: center;
+            }
+
+            .titre-propos {
+                font-size: 38px;
+                margin-bottom: 15px;
+            }
+
+            .texte-description {
+                font-size: 17px;
+                text-align: center;
+            }
+
+            .separator {
+                align-self: center;
+                margin-left: 5%;
+            }
+        }
+
+        /* --- BOUTON RETOUR (INCHANGÉ) --- */
+        .container-btn {
+            padding: 40px 0 60px 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-retour {
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--text-black);
+            border: 2px solid var(--primary-purple);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn-retour:hover { 
+            background: var(--primary-purple); 
+            color: white; 
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+
+        <section class="page-section">
+            <h1 class="titre-propos">À propos de <span>OmniCore Ads</span></h1>
+            <div class="texte-description">
+                <p>OmniCore est une Agence spécialisé dans la création de solutions digitales personnalisées, alliant marketing digital, automatisation via bots et développement de sites web professionnels.</p>
+                <p>Notre objectif est simple : aider nos clients à optimiser leur présence en ligne, gagner du temps grâce à l’automatisation et proposer des outils performants adaptés à leurs besoins.</p>
+                <p>Chaque projet que nous réalisons est 100 % sur mesure, conçu selon les objectifs spécifiques de nos clients, qu’il s’agisse d’un particulier, d’un indépendant ou d’une entreprise.</p>
+                <p>Chez OmniCore Ads, nous croyons qu’une bonne solution digitale ne se résume pas à un site ou un bot : elle doit être intelligente, efficace et durable.</p>
+            </div>
+        </section>
+
+        <div class="separator"></div>
+
+        <section class="page-section">
+            <h1 class="titre-propos">Pourquoi <span>OmniCore Ads ?</span></h1>
+            <div class="texte-description">
+                <p>Chez OmniCore Ads, nous ne faisons pas du “prêt-à-porter”. Chaque projet est 100 % personnalisé pour répondre aux besoins uniques de nos clients, qu’il s’agisse de particuliers, d’indépendants ou d’entreprises.</p>
+                <p>Nous combinons créativité, expertise technique et automatisation intelligente pour offrir des solutions qui simplifient votre quotidien, améliorent votre productivité et renforcent votre présence en ligne.</p>
+                <p>La transparence et l'accompagnement sont nos piliers : vous êtes impliqué à chaque étape clé du processus de création.</p>
+                <p>Rejoignez les clients qui ont déjà fait confiance à OmniCore Ads pour transformer leurs idées en succès numériques concrets.</p>
+            </div>
+        </section>
+
+        <div class="container-btn">
+            <a href="index.html" class="btn-retour">Revenir a l'accueil</a>
+        </div>
+
+    </div> </body>
+</html>

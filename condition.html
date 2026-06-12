@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditions de Collaboration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #5e17eb;
+            --text-black: #000000;
+            --bg-glass: rgba(94, 23, 235, 0.15); 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hanken Grotesk', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            min-height: 100vh;
+            background-image: url('Kp.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px;
+        }
+
+        /* --- ANIMATION --- */
+        .animate-wipe {
+            opacity: 0;
+            animation: wipeIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes wipeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 45px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 40px;
+            letter-spacing: -1.5px;
+            color: var(--text-black);
+        }
+
+        h1 span { 
+            color: var(--primary-purple); 
+            font-size: inherit;
+            font-weight: 800;
+        }
+
+        .charte-container {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 40px;
+            max-width: 900px;
+            width: 100%;
+            padding: 50px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .section { margin-bottom: 30px; }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary-purple); 
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        p, li, span {
+            font-size: 16px;
+            font-weight: 600; 
+            line-height: 1.6;
+            color: var(--text-black);
+        }
+
+        ul { margin-left: 20px; margin-bottom: 15px; }
+        li { list-style-type: "→ "; padding-left: 5px; }
+
+        .highlight-purple {
+            color: var(--primary-purple) !important;
+            font-weight: 800;
+        }
+
+        /* --- ZONE VALIDATION --- */
+        .validation-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-group input {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary-purple);
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-black);
+            cursor: pointer;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.8); 
+            color: var(--text-black);
+            border: 2px solid var(--primary-purple);
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 700; 
+            font-size: 16px;  
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-back:hover { 
+            background: var(--primary-purple); 
+            color: white;
+            transform: translateY(-3px); 
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 30px; }
+            .charte-container { padding: 30px; }
+            .validation-wrapper { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="animate-wipe">Conditions de <span>collaboration</span></h1>
+
+    <div class="charte-container animate-wipe" style="animation-delay: 0.2s;">
+        
+        <div class="section">
+            <h2>1. Objet</h2>
+            <p>Les présentes conditions définissent le cadre de collaboration entre OmniCore Ads et ses clients pour toute prestation de marketing digital, automatisation (bots) ou création de site web. Toute commande implique l’acceptation de ces conditions.</p>
+        </div>
+
+        <div class="section">
+            <h2>2. Offres</h2>
+            <p>Krypton Ads propose trois niveaux de prestation :</p>
+            <ul>
+                <li><span class="highlight-purple">Standard</span> : solution simple et rapide</li>
+                <li><span class="highlight-purple">Business</span> : solution plus complète et structurée</li>
+                <li><span class="highlight-purple">Premium</span> : solution sur mesure avec un haut niveau de personnalisation</li>
+            </ul>
+            <p>Le contenu exact de chaque offre est défini dans les catégories présentes sur la page d'accueil.</p>
+        </div>
+
+        <div class="section">
+            <h2>3. Processus de collaboration</h2>
+            <ul>
+                <li>Choix de l’offre : Le client sélectionne l’offre adaptée à ses besoins.</li>
+                <li>Prise de rendez-vous : Un échange permet de comprendre les objectifs du projet.</li>
+                <li>Analyse du besoin : Krypton Ads définit la direction du projet.</li>
+                <li>Maquette ou échantillon : Une première version est présentée au client via FIGMA.</li>
+                <li>Validation et devis : Le client valide la direction → devis final envoyé.</li>
+                <li>Paiement de l’acompte : Le projet est planifié uniquement après paiement.</li>
+                <li>Production : Réalisation du projet selon les éléments validés.</li>
+                <li>Livraison : Projet final livré et déployé si nécessaire.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>4. Délais</h2>
+            <p>Les délais varient selon l’offre</p> 
+            <ul>
+                <li><span class="highlight-purple">Standard</span> : 5 à 8 jours</li>
+                <li><span class="highlight-purple">Business</span> : 9 à 12 jours</li>
+                <li><span class="highlight-purple">Premium</span> : 20 à 25 jours</li>
+            </ul>    
+        </div>
+
+        <div class="section">
+            <h2>5. Modalités de paiement</h2>
+            <p>Le lancement de tout projet nécessite le versement d’un acompte. Aucun travail ne débute avant réception de ce paiement.
+            Le solde est dû à la livraison finale du projet ou selon les modalités définies dans le devis.
+            En cas de retard de paiement, Krypton Ads se réserve le droit de suspendre temporairement les services ou de retarder la livraison jusqu’au règlement complet.</p>
+        </div>
+  
+        <div class="section">
+            <h2>6. Obligations du client </h2>
+            <p>Le client s’engage à :</p>
+            <ul>
+            <li>Fournir les informations, contenus et accès nécessaires au bon déroulement du projet.</li>
+            <li>Répondre aux demandes de validation dans des délais raisonnables.</li>
+            <li>Vérifier et valider chaque étape du projet.</li>
+            <li>Tout retard dans la transmission des éléments peut entraîner un décalage des délais de réalisation.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>7.Modifications et révisions </h2>
+            <p>Chaque offre inclut un nombre défini de révisions ou ajustements. </p>
+            <p>Toute demande de modification hors du périmètre initial ou après validation d’une étape peut entraîner :</p>
+            <ul>
+            <li>Une facturation supplémentaire.</li>
+            <li>Une extension du délai de réalisation.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+        <h2>8.Propriété intellectuelle</h2>
+        <p>La propriété des créations réalisées par Krypton Ads (site web, design, automatisations, etc.) est transférée au client après paiement complet du projet.</p>
+        <p>OmniCore Ads se réserve toutefois le droit de présenter les réalisations dans son portfolio ou dans ses supports de communication.</p>
+        </div>
+
+        <div class="section">
+        <h2>9.Confidentialité</h2>
+        <p>OmniCore Ads s’engage à respecter la confidentialité des informations, données et éléments stratégiques fournis par le client dans le cadre du projet.</p>
+        <p>Ces informations ne seront ni partagées ni utilisées en dehors de la collaboration sans autorisation préalable.</p>
+        </div>
+
+        <div class="section">
+        <h2>10.Responsabilité</h2>
+        <p>OmniCore Ads ne peut être tenu responsable :</p>
+        <ul>
+        <li>Des retards causés par un manque de réactivité du client.</li>
+        <li>Des dysfonctionnements liés à des services tiers (hébergement, plateformes externes, outils utilisés).</li>
+        <li>D’une mauvaise utilisation des solutions livrées après la livraison du projet.</li>
+        </ul>
+
+
+        </div>
+        <div class="section" style="margin-bottom: 0;">
+            <h2>11. Acceptation</h2>
+            <p>Toute collaboration implique l’acceptation de ces conditions.</p>
+        </div>
+
+    </div>
+
+    <div class="validation-wrapper animate-wipe" style="animation-delay: 0.4s;">
+        <div class="checkbox-group">
+            <input type="checkbox" id="accept-terms">
+            <label for="accept-terms">Accepter les conditions d'utilisation</label>
+        </div>
+        <a href="index.html" class="btn-back">Revenir à l'accueil</a>
+    </div>
+
+</body>
+</html>

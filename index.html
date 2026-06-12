@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<script>
+    function redirectMobile() {
+        // 1. On vérifie la largeur de l'écran
+        const isSmallScreen = window.innerWidth <= 1024;
+        
+        // 2. On vérifie si c'est un appareil tactile (iPhone, Android)
+        const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+
+        // Si l'un des deux est vrai, on envoie vers le mobile
+        if (isSmallScreen || isTouchDevice) {
+            window.location.href = "mobile.html";
+        }
+    }
+
+    // Exécuter au chargement
+    redirectMobile();
+    
+    // Vérifier si on redimensionne la fenêtre (utile pour l'inspecteur d'élément)
+    window.addEventListener('resize', redirectMobile);
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #5e17eb ; 
+            --text-black: #000000;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-image: url('Kp.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Hanken Grotesk', sans-serif;
+            color: var(--text-black);
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- MENU GAUCHE --- */
+        .top-nav {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            display: flex;
+            flex-direction: row;
+            gap: 25px;
+        }
+
+        .nav-link {
+            font-size: 15px; 
+            font-weight: 700;
+            text-decoration: none;
+            color: #000000;
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s ease;
+            cursor: pointer;
+            white-space: nowrap;
+            transform: translate3d(0, 0, 0);
+            will-change: transform;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-purple);
+            transform: translateY(-2px) translate3d(0, 0, 0);
+        }
+
+        /* --- BLOC ICÔNES RÉSEAUX --- */
+        .social-nav {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            display: flex;
+            flex-direction: row;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .social-nav a {
+            text-decoration: none;
+            display: block;
+            line-height: 0;
+            transform: translateZ(0);
+            will-change: transform;
+        }
+
+        .social-icon {
+            height: 22px; 
+            width: auto;
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            cursor: pointer;
+            display: block;
+            image-rendering: -webkit-optimize-contrast;
+            transform: translateZ(0);
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1) translateZ(0);
+        }
+
+        /* --- CONTENU CENTRAL --- */
+        .hero-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 70px;
+            font-weight: 800;
+            margin: 0;
+            letter-spacing: -2px;
+            transform: translate3d(0, 0, 0);
+        }
+
+        h1 span {
+            color: var(--primary-purple);
+        }
+
+        .tagline {
+            font-size: 16px;
+            font-weight: 500;
+            margin-top: 8px;
+            letter-spacing: -0.2px;
+            transform: translate3d(0, 0, 0);
+        }
+
+        .services-container {
+            display: flex;
+            gap: 15px;
+            padding: 0 15px;
+        }
+
+        .service-card {
+            background: transparent;
+            border: 2.5px solid var(--primary-purple);
+            border-radius: 100px; 
+            padding: 15px 35px;
+            min-width: 180px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s;
+            transform: translate3d(0, 0, 0);
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+
+        .service-card:hover {
+            transform: scale(1.05) translate3d(0, 0, 0);
+            background: rgba(123, 66, 255, 0.05);
+        }
+
+        .service-card:active {
+            transform: scale(0.95) translate3d(0, 0, 0);
+        }
+
+        .service-title {
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 0;
+        }
+
+        .purple-text {
+            color: var(--primary-purple);
+        }
+
+        /* --- ANIMATION BALAYAGE --- */
+        .animate-wipe {
+            opacity: 0;
+            animation: wipeInRight 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+        }
+
+        @keyframes wipeInRight {
+            0% { opacity: 0; clip-path: inset(0 100% 0 0); }
+            100% { opacity: 1; clip-path: inset(0 0 0 0); }
+        }
+
+        h1.animate-wipe { animation-delay: 0.2s; }
+        .tagline.animate-wipe { animation-delay: 0.5s; }
+        .service-card.animate-wipe:nth-child(1) { animation-delay: 0.8s; }
+        .service-card.animate-wipe:nth-child(2) { animation-delay: 1s; }
+        .service-card.animate-wipe:nth-child(3) { animation-delay: 1.2s; }
+        .nav-link.animate-wipe { animation-delay: 1.5s; }
+        .social-nav.animate-wipe { animation-delay: 1.8s; }
+
+        @media (max-width: 1024px) {
+            .services-container { flex-direction: column; }
+            h1 { font-size: 45px; }
+            .top-nav { top: 15px; left: 15px; gap: 10px; flex-wrap: wrap;}
+            .social-nav { top: auto; bottom: 15px; right: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <a href="propos.html" class="nav-link animate-wipe">À propos de OmniCore Ads</a>
+        <a href="rendez-vous.html" class="nav-link animate-wipe">Planifier un rendez-vous</a>
+        <a href="contact.html" class="nav-link animate-wipe">Contactez-nous</a>
+        <a href="condition.html" class="nav-link animate-wipe">Conditions de collaboration</a>
+    </nav>
+
+    <nav class="social-nav animate-wipe">
+        <a href="https://www.instagram.com/studiopixel.fr/" target="_blank"><img src="insta.png" alt="Instagram" class="social-icon"></a>
+        <a href="https://t.me/studiopxl" target="_blank"><img src="telegram.png" alt="Telegram" class="social-icon"></a>
+        <a href="https://discord.gg/vjhePV6V" target="_blank"><img src="discord.png" alt="Discord" class="social-icon"></a>
+    </nav>
+
+    <div class="hero-section">
+        <h1 class="animate-wipe">OmniCore <span>Ads</span></h1>
+        <p class="tagline animate-wipe">Sites performants. Automatisation intelligente. Marketing qui attire des clients.</p>
+    </div>
+
+    <div class="services-container">
+        <div class="service-card animate-wipe" onclick="window.location.href='conception.html';">
+            <h2 class="service-title">Conception <span class="purple-text">Web</span></h2>
+        </div>
+
+        <div class="service-card animate-wipe" onclick="window.location.href='systèmes.html';">
+            <h2 class="service-title">Systèmes <br> <span class="purple-text">Intelligents</span></h2>
+        </div>
+
+        <div class="service-card animate-wipe" onclick="window.location.href='digital.html';">
+            <h2 class="service-title">Stratégie <span class="purple-text">Digital</span></h2>
+        </div>
+    </div>
+
+</body>
+</html> 

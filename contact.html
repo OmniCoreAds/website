@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #5e17eb;
+            --text-black: #000000;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-image: url('Kp.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Hanken Grotesk', sans-serif;
+            text-align: center;
+            overflow: hidden; 
+            min-height: 100vh;
+        }
+
+        /* --- ANIMATIONS --- */
+        .fade-in {
+            opacity: 0;
+            -webkit-animation: fadeInAnim 1.2s ease-out forwards;
+            animation: fadeInAnim 1.2s ease-out forwards;
+        }
+
+        @keyframes fadeInAnim {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @-webkit-keyframes fadeInAnim {
+            0% { opacity: 0; -webkit-transform: translateY(30px); }
+            100% { opacity: 1; -webkit-transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 55px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            letter-spacing: -2px;
+            color: var(--text-black);
+        }
+
+        h1 span { 
+            color: var(--primary-purple); 
+        }
+
+        /* --- BLOC CONTACT --- */
+        .contact-container {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 2.2;
+        }
+
+        .contact-item {
+            margin-bottom: 15px;
+            color: var(--text-black);
+            text-decoration: none;
+            display: block;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .contact-item span {
+            color: var(--primary-purple);
+            margin-right: 10px;
+        }
+
+        .contact-item:hover {
+            transform: scale(1.05);
+            color: var(--primary-purple);
+        }
+
+        /* --- BOUTON ACCUEIL MIS À JOUR --- */
+        .btn-retour {
+            margin-top: 60px;
+            padding: 15px 40px;
+            
+            /* État par défaut : Fond blanc, texte noir, bordure violette */
+            background: rgba(255, 255, 255, 0.8); 
+            color: var(--text-black);
+            border: 2px solid var(--primary-purple);
+            
+            text-decoration: none;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 18px;
+            display: inline-block;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* État au survol : Devient violet, texte blanc */
+        .btn-retour:hover { 
+            background: var(--primary-purple);
+            color: white;
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 25px rgba(94, 23, 235, 0.3);
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1 class="fade-in">Contactez <span>Nous</span></h1>
+
+    <div class="contact-container fade-in" style="animation-delay: 0.4s; -webkit-animation-delay: 0.4s;">
+        <a href="mailto:studiop@outlook.fr" class="contact-item">
+            <span>Email :</span> danilomzbarba@proton.me
+        </a>
+        
+        <a href="tel:+33693585701" class="contact-item">
+            <span>Tel :</span> +33 6 93 58 57 01 
+        </a>
+    </div>
+
+    <a href="index.html" class="btn-retour fade-in" style="animation-delay: 0.4s">
+        Revenir a l'accueil
+    </a>
+
+</body>
+</html>

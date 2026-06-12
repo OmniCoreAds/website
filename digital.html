@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stratégie Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #5e17eb; 
+            --text-black: #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hanken Grotesk', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        body {
+            min-height: 100vh;
+            background-image: url("Kp.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: var(--text-black);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px 40px 20px; /* Ajusté pour le bouton en haut */
+            overflow-x: hidden;
+        }
+
+        /* --- BOUTON RETOUR TRANSPARENT --- */
+        .btn-home-top {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            padding: 12px 25px;
+            background: transparent; 
+            color: var(--text-black);
+            border: 2px solid var(--primary-purple);
+            text-decoration: none;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 15px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .btn-home-top:hover {
+            background: var(--primary-purple);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* --- ANIMATION WIPE --- */
+        .animate-wipe {
+            opacity: 0;
+            animation: wipeInRight 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            will-change: opacity, clip-path; 
+        }
+
+        @keyframes wipeInRight {
+            0% { opacity: 0; clip-path: inset(0 100% 0 0); }
+            100% { opacity: 1; clip-path: inset(0 0 0 0); }
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1100px;
+            margin-top: 10px;
+            align-items: stretch;
+        }
+
+        /* --- CARTE --- */
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 2.5px solid var(--primary-purple);
+            border-radius: 40px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), background 0.3s;
+            backdrop-filter: blur(5px);
+            transform: translateZ(0) scale(1.0001); 
+        }
+
+        .pricing-card:hover {
+            transform: scale(1.03);
+            background: rgba(123, 66, 255, 0.05);
+        }
+
+        /* --- TYPOGRAPHIE --- */
+        .title-section { text-align: center; margin-bottom: 40px; }
+        h1 { font-size: 60px; font-weight: 800; letter-spacing: -2px; margin-bottom: 10px; }
+        h1 span { color: var(--primary-purple); }
+
+        .main-subtitle {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-black);
+            opacity: 0.8;
+            max-width: none;
+            width: max-content;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        h2 { font-size: 32px; font-weight: 800; margin-bottom: 10px; }
+        
+        .price { 
+            font-size: 45px; 
+            font-weight: 800; 
+            margin: 15px 0; 
+            letter-spacing: -1px;
+            min-height: 70px;
+        }
+
+        .price span {
+            display: inline-block; 
+            font-size: 14px;
+            font-weight: 500;
+            color: #000000;
+            font-family: 'Hanken Grotesk', sans-serif;
+            margin-left: 8px; 
+            vertical-align: middle;
+        }
+
+        .subtitle { font-size: 15px; font-weight: 500; margin-bottom: 25px; min-height: 40px; line-height: 1.4; }
+
+        .liste-wrapper { 
+            flex-grow: 1; 
+            margin-bottom: 30px; 
+        }
+
+        .feature-item { 
+            display: flex; 
+            align-items: flex-start; 
+            margin-bottom: 14px; 
+            font-size: 16px; 
+            font-weight: 500;
+            line-height: 1.3;
+        }
+        
+        .feature-item::before {
+            content: "✦";
+            color: var(--primary-purple);
+            margin-right: 12px;
+            font-size: 14px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .btn-action {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 2.5px solid var(--primary-purple);
+            color: var(--text-black);
+            text-align: center;
+            text-decoration: none;
+            border-radius: 100px;
+            font-size: 18px;
+            font-weight: 700;
+            transition: transform 0.2s ease, background 0.3s, color 0.3s;
+            cursor: pointer;
+            margin-top: auto; 
+        }
+
+        .btn-action:hover {
+            background: var(--primary-purple);
+            color: #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            .btn-home-top { top: 15px; left: 15px; padding: 10px 20px; font-size: 13px; }
+            h1 { font-size: 40px; }
+            .main-subtitle { width: 100%; white-space: normal; font-size: 16px; }
+            .container { grid-template-columns: 1fr; }
+            .price { min-height: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="btn-home-top animate-wipe">Retourner à l'accueil</a>
+
+    <div class="title-section">
+        <h1 class="animate-wipe">Stratégie <span>digital</span></h1>
+        <p class="main-subtitle animate-wipe">Transformez votre présence en ligne en moteur de croissance</p>
+    </div>
+
+    <div class="container">
+        <div class="pricing-card animate-wipe">
+            <h2>Standard</h2>
+            <p class="subtitle">Votre visibilité en ligne, simple et efficace</p>
+            <div class="price">155,50€ / TTC <span>( Incluant 58,33€ de TVA )</span></div>
+            <div class="liste-wrapper">
+                <div class="feature-item">Gestion initiale des réseaux sociaux pour petites entreprises et particuliers débutants (1 à 2 plateformes)</div>
+                <div class="feature-item">Création de contenus visuels et rédactionnels simples, adaptés à la cible et à la stratégie</div>
+                <div class="feature-item">Suivi des performances et rapport mensuel synthétique pour mesurer l’impact et ajuster les actions</div>
+                <div class="feature-item">Intégration des information essentielles et de vos contenus</div>
+                <div class="feature-item">Interaction basique avec la communauté (Réponses aux commentaires et messages privés)</div>
+                <div class="feature-item">Planification et publication régulière des posts selon un calendrier défini</div>
+            </div>
+            <a href="rendez-vous.html" class="btn-action animate-wipe">Planifier un rendez-vous</a>
+        </div>
+
+        <div class="pricing-card animate-wipe">
+            <h2>Business</h2>
+            <p class="subtitle">Attirez vos clients avec stratégie et impact</p>
+            <div class="price">300,50€ / TTC <span>( Incluant 141,67€ de TVA )</span></div>
+            <div class="liste-wrapper">
+                <div class="feature-item">Gestion complète des réseaux sociaux (2 à 4 plateformes) avec stratégie adaptée à l’activité</div>
+                <div class="feature-item">Création de contenus visuels et rédactionnels professionnels (posts, stories, reels/vidéos courtes)</div>
+                <div class="feature-item">Optimisation SEO renforcée pour améliorer votre visibilité en ligne</div>
+                <div class="feature-item">Élaboration et suivi d’un calendrier éditorial optimisé pour l’engagement et la conversion</div>
+                <div class="feature-item">Blog / Actualités</div>
+                <div class="feature-item">Optimisation avancée des profils et branding cohérent sur toutes les plateformes</div>
+                <div class="feature-item">Animation de la communauté (réponses aux commentaires, messages privés et modération)</div>
+                <div class="feature-item">Suivi des performances avec rapports détaillés et recommandations pour ajuster la stratégie</div>
+                <div class="feature-item">Mise en place de campagnes publicitaires simples pour augmenter la portée et générer des leads</div> 
+                <div class="feature-item">Veille concurrentielle et analyse des tendances du marché pour rester pertinent et innovant</div> 
+            </div>    
+            <a href="rendez-vous.html" class="btn-action animate-wipe">Planifier un rendez-vous</a>
+        </div>
+
+        <div class="pricing-card animate-wipe">
+            <h2>Premium</h2>
+            <p class="subtitle">Transformez votre présence en ligne en moteur de croissance</p>
+            <div class="price">1499,50€ / TTC <span>( Incluant 250€ de TVA )</span></div>
+            <div class="liste-wrapper">
+                <div class="feature-item">Gestion intégrale des réseaux sociaux (3 à 5 plateformes) avec stratégie sur-mesure alignée aux objectifs business</div>
+                <div class="feature-item">Création de contenus avancés : visuels, vidéos, reels, stories, carrousels et infographies engageantes</div>
+                <div class="feature-item">Élaboration et suivi d’un calendrier éditorial optimisé pour l’engagement, la conversion et la fidélisation</div>
+                <div class="feature-item">Suivi des performances avec rapports détaillés, analyses approfondies et recommandations stratégiques</div>
+                <div class="feature-item">Optimisation complète des profils et branding cohérent sur toutes les plateformes</div>
+                <div class="feature-item">Animation et modération de la communauté : réponses personnalisées, gestion des interactions et engagement proactif</div>
+                <div class="feature-item">Mise en place et gestion de campagnes publicitaires avancées avec suivi des conversions</div>
+                <div class="feature-item">Veille concurrentielle et analyse des tendances du marché pour rester innovant et pertinent</div>
+                <div class="feature-item">Création et mise en place de stratégies de croissance : partenariats et contenus viraux</div>
+            </div>
+            <a href="rendez-vous.html" class="btn-action animate-wipe">Planifier un rendez-vous</a>
+        </div>
+    </div>
+
+</body>
+</html>
